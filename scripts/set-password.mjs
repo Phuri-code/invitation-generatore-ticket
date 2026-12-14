@@ -1,5 +1,5 @@
-# Change the password for any account in the local database.
-# Usage: npm run passwd -- email@example.com "new-password"
+// Change the password for any account in the local database.
+// Usage: npm run passwd -- email@example.com "new-password"
 
 import { randomBytes, scrypt as scryptCallback } from "node:crypto";
 import { promisify } from "node:util";

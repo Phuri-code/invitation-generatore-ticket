@@ -167,6 +167,13 @@ docker compose restart app
 
 ---
 
+## Moving your current drafts to the server (optional)
+
+The hosted site starts with a fresh demo database. If you need the invitations,
+accounts or media currently on your computer, tell me and I’ll prepare a
+one-command migration. Otherwise skip this step and create your real invitation
+directly on the live site.
+
 ## Step 6 — Secure the demo accounts immediately
 
 The demo accounts have public passwords. Before sharing your link:
