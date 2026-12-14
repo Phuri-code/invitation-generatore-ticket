@@ -309,21 +309,51 @@ The app is also tuned to keep the builder responsive:
    the app repository functions in `src/lib/db.ts` and uploads in
    `src/lib/uploads.ts` to Supabase tables and the `wedding-media` bucket.
 
-> **Honesty note:** the application as shipped runs on the local-first adapter.
-> The Supabase schema and policies are production-ready, but the running app does
-> not silently pretend to be connected to Supabase. Wiring the adapter (or
-> hosting on a persistent Node server) is the step required for multi-instance
-> hosting. Nothing is faked: the local mode is fully functional and persistent on
-> a machine with a disk.
+> **Honesty note:** the relational schema above is optional for custom
+> integrations. The hosted adapter used for Vercel runs on `supabase/hosted.sql`
+> (`app_state` + Storage) and activates only when `SUPABASE_URL` and
+> `SUPABASE_SERVICE_ROLE_KEY` are set; otherwise the app stays fully local and
+> persistent on a machine with a disk.
 
-### Vercel
+### Deploying on Vercel + Supabase (free)
 
-- Import the repository and set the environment variables.
-- Vercel's filesystem is **ephemeral and read-only for writes**, so the local JSON
-  store and `storage/uploads` are not sufficient for production there.
-- Use Supabase (database + storage) with a persistent adapter before going live.
-- `NEXT_PUBLIC_SITE_URL` must be your production URL so QR codes, Open Graph
-  images and share links are correct.
+Both platforms have free tiers (no credit card needed) and the app ships with a
+hosted adapter that turns on automatically when Supabase credentials are set:
+
+- **Database:** `public.app_state` (JSONB row, optimistic concurrency, only
+  reachable with the server-side service-role key; RLS blocks everyone else).
+- **Media:** public `wedding-media` Storage bucket. Large uploads go straight
+  from the browser to Supabase using short-lived signed upload URLs, so they
+  bypass Vercel's 4.5 MB serverless request-body limit; the server still
+  verifies file size and magic bytes before accepting an upload.
+- **Sessions:** signed cookies using `AUTH_SECRET`.
+
+Steps:
+
+1. Create a free Supabase project (region close to your users, e.g. Singapore).
+2. In **SQL Editor**, run [`supabase/hosted.sql`](supabase/hosted.sql) once.
+3. Copy **Project URL** and the **service_role** key from **Project Settings →
+   API** (never expose the service-role key to the browser).
+4. On [Vercel](https://vercel.com), **Add New → Project → Import** this GitHub
+   repository (framework is auto-detected as Next.js).
+5. Add these Environment Variables in Vercel (Production + Preview):
+
+   ```env
+   AUTH_SECRET=<long random string>
+   NEXT_PUBLIC_SITE_URL=https://your-project.vercel.app
+   SUPABASE_URL=https://your-project.supabase.co
+   SUPABASE_SERVICE_ROLE_KEY=<service_role key>
+   ADMIN_EMAIL=<your email, optional>
+   ```
+
+6. Deploy. The first account that registers with `ADMIN_EMAIL` becomes an
+   administrator; all other accounts are normal users.
+7. Visit `/api/health` — it should return `{"ok":true,"mode":"supabase",...}`.
+
+Without the Supabase variables the app keeps using the local JSON store and
+`storage/uploads`, so local development and the Docker setup are unchanged.
+Run `supabase/schema.sql` instead of `hosted.sql` only if you are building a
+custom relational integration against the normalized tables.
 
 ### Permanent hosting (recommended)
 

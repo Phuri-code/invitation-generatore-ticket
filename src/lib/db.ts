@@ -2,6 +2,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { hashPassword } from "@/lib/password";
 import { createDemoInvitation } from "@/lib/demo";
+import { hostedMutate, hostedReadState, isHosted } from "@/lib/hosted";
 import type {
   Database,
   Guest,
@@ -147,6 +148,9 @@ function initialise(): Promise<void> {
 }
 
 export async function readDatabase(): Promise<Database> {
+  // Hosted mode (Vercel + Supabase): state lives in the `app_state` table.
+  if (isHosted()) return (await hostedReadState()).data;
+
   await initialise();
   const raw = await fs.readFile(DB_FILE, "utf8");
   return JSON.parse(raw) as Database;
@@ -154,6 +158,9 @@ export async function readDatabase(): Promise<Database> {
 
 /** Serialize a read-modify-write transaction. */
 export function mutateDatabase<T>(mutator: (database: Database) => T | Promise<T>): Promise<T> {
+  // Hosted mode: optimistic concurrency handles writes from any serverless instance.
+  if (isHosted()) return hostedMutate(mutator);
+
   const next = writeQueue.then(async () => {
     await initialise();
     const database = await readDatabase();
@@ -192,13 +199,17 @@ export async function createUser(input: {
   passwordHash: string;
   role?: "user" | "admin";
 }): Promise<PublicUser> {
+  const adminEmail = (process.env.ADMIN_EMAIL ?? "").trim().toLowerCase();
+  const bootstrapAdmin =
+    isHosted() && Boolean(adminEmail) && input.email.trim().toLowerCase() === adminEmail;
+
   return mutateDatabase((database) => {
     const user: User = {
       id: `usr_${crypto.randomUUID().slice(0, 12)}`,
       email: input.email.toLowerCase(),
       fullName: input.fullName,
       passwordHash: input.passwordHash,
-      role: input.role ?? "user",
+      role: input.role ?? (bootstrapAdmin ? "admin" : "user"),
       createdAt: new Date().toISOString(),
     };
     database.users.push(user);

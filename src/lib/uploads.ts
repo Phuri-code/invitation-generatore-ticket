@@ -1,6 +1,13 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
+import {
+  hostedCreateSignedUpload,
+  hostedDeleteObject,
+  hostedReadObjectHead,
+  hostedUploadObject,
+  isHosted,
+} from "@/lib/hosted";
 import type { Invitation } from "@/types/invitation";
 
 export const UPLOAD_LIMITS = {
@@ -58,7 +65,7 @@ export class UploadError extends Error {
   }
 }
 
-function resolveMime(file: File, kind: UploadKind): string {
+function resolveMime(file: { name: string; type: string }, kind: UploadKind): string {
   const byMime = kind === "audio" ? AUDIO_TYPES[file.type] : IMAGE_TYPES[file.type];
   if (byMime) return file.type.toLowerCase();
 
@@ -109,27 +116,35 @@ function hasValidSignature(buffer: Buffer, mime: string): boolean {
   return false;
 }
 
-/** Persist an uploaded file to /public/uploads/<userId>/ and return its public URL. */
-export async function saveUpload(file: File, userId: string, kind: UploadKind): Promise<StoredUpload> {
-  if (!file || typeof file === "string") throw new UploadError("No file received.");
-  if (!file.size) throw new UploadError("The file is empty.");
-  if (file.size > UPLOAD_LIMITS[kind]) {
+function safeUserFolder(userId: string): string {
+  const safeUserId = userId.replace(/[^a-zA-Z0-9_-]/g, "");
+  if (!safeUserId) throw new UploadError("Invalid account.", 401);
+  return safeUserId;
+}
+
+function cleanName(name: string, fallback: string): string {
+  return (name || "").replace(/[^\w.\- ()]/g, "").slice(0, 160) || fallback;
+}
+
+function assertAllowedSize(size: number, kind: UploadKind): void {
+  if (!size) throw new UploadError("The file is empty.");
+  if (size > UPLOAD_LIMITS[kind]) {
     throw new UploadError(
       `This file is too large. Maximum size is ${Math.round(UPLOAD_LIMITS[kind] / 1024 / 1024)} MB.`,
       413,
     );
   }
+}
 
-  const safeUserId = userId.replace(/[^a-zA-Z0-9_-]/g, "");
-  if (!safeUserId) throw new UploadError("Invalid account.", 401);
+/** Persist an uploaded file under the user's folder and return its public URL. */
+export async function saveUpload(file: File, userId: string, kind: UploadKind): Promise<StoredUpload> {
+  if (!file || typeof file === "string") throw new UploadError("No file received.");
+  assertAllowedSize(file.size, kind);
 
+  const safeUserId = safeUserFolder(userId);
   const mime = resolveMime(file, kind);
   const extension = extensionFor(mime, kind);
-  const directory = path.join(UPLOAD_ROOT, safeUserId);
-  await fs.mkdir(directory, { recursive: true });
-
   const filename = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${extension}`;
-  const destination = path.join(directory, filename);
   const buffer = Buffer.from(await file.arrayBuffer());
 
   if (!hasValidSignature(buffer, mime)) {
@@ -139,12 +154,97 @@ export async function saveUpload(file: File, userId: string, kind: UploadKind): 
     );
   }
 
-  await fs.writeFile(destination, buffer);
+  if (isHosted()) {
+    // Hosted mode: media lives in the public Supabase Storage bucket.
+    try {
+      await hostedUploadObject(`${safeUserId}/${filename}`, buffer, mime);
+    } catch (error) {
+      console.error("Supabase upload failed", error);
+      throw new UploadError("The upload failed. Please try again.", 502);
+    }
+  } else {
+    const directory = path.join(UPLOAD_ROOT, safeUserId);
+    await fs.mkdir(directory, { recursive: true });
+    await fs.writeFile(path.join(directory, filename), buffer);
+  }
 
   return {
     url: `/uploads/${safeUserId}/${filename}`,
-    name: file.name.replace(/[^\w.\- ()]/g, "").slice(0, 160) || filename,
+    name: cleanName(file.name, filename),
     size: file.size,
+    type: mime,
+  };
+}
+
+export interface DirectUploadTicket {
+  direct: true;
+  uploadUrl: string;
+  path: string;
+  mime: string;
+}
+
+/**
+ * Hosted mode upload step 1: issue a short-lived signed Storage URL so the
+ * browser can upload large photos/music directly to Supabase, bypassing the
+ * serverless request body limit (4.5 MB on Vercel).
+ */
+export async function createDirectUploadTicket(
+  input: { name: string; type: string; size: number; kind: UploadKind },
+  userId: string,
+): Promise<DirectUploadTicket> {
+  assertAllowedSize(input.size, input.kind);
+  const safeUserId = safeUserFolder(userId);
+  const mime = resolveMime({ name: input.name, type: input.type }, input.kind);
+  const extension = extensionFor(mime, input.kind);
+  const filename = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${extension}`;
+  const objectPath = `${safeUserId}/${filename}`;
+  const { signedUrl } = await hostedCreateSignedUpload(objectPath);
+  return { direct: true, uploadUrl: signedUrl, path: objectPath, mime };
+}
+
+/**
+ * Hosted mode upload step 2: after the browser uploads the file, verify its
+ * size and magic bytes server-side. Invalid files are deleted immediately.
+ */
+export async function completeDirectUpload(
+  input: { path: string; name: string; kind: UploadKind },
+  userId: string,
+): Promise<StoredUpload> {
+  const safeUserId = safeUserFolder(userId);
+  const objectPath = input.path;
+  const filename = objectPath.split("/").pop() ?? "";
+  if (
+    !objectPath.startsWith(`${safeUserId}/`) ||
+    objectPath.includes("..") ||
+    !/^[A-Za-z0-9._-]+$/.test(filename)
+  ) {
+    throw new UploadError("Invalid upload path.", 400);
+  }
+
+  const extension = filename.split(".").pop()?.toLowerCase() ?? "";
+  const mime = EXTENSION_FALLBACK[input.kind][extension];
+  if (!mime) throw new UploadError("This file type is not allowed.", 415);
+
+  const head = await hostedReadObjectHead(objectPath);
+  if (!head) throw new UploadError("No file received.", 400);
+
+  try {
+    assertAllowedSize(head.size, input.kind);
+    if (!hasValidSignature(head.buffer, mime)) {
+      throw new UploadError(
+        "This file does not look like a valid media file. Please choose another file.",
+        415,
+      );
+    }
+  } catch (error) {
+    await hostedDeleteObject(objectPath).catch(() => undefined);
+    throw error;
+  }
+
+  return {
+    url: `/uploads/${objectPath}`,
+    name: cleanName(input.name, filename),
+    size: head.size,
     type: mime,
   };
 }
@@ -184,6 +284,8 @@ export async function deleteUpload(url: string, userId: string, isAdmin = false)
 
   const [owner] = relative.split("/");
   if (!isAdmin && owner !== userId) return false;
+
+  if (isHosted()) return hostedDeleteObject(relative);
 
   const target = path.join(UPLOAD_ROOT, relative);
   if (!target.startsWith(`${UPLOAD_ROOT}${path.sep}`)) return false;

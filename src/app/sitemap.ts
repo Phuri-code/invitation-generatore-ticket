@@ -4,7 +4,9 @@ import { TEMPLATES } from "@/lib/templates";
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
-export const revalidate = 3600;
+// Generated per request so newly published invitations appear immediately and
+// the build does not depend on database connectivity.
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const invitations = await listInvitations();

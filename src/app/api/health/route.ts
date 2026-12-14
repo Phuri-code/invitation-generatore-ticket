@@ -1,19 +1,26 @@
 import { NextResponse } from "next/server";
 import { constants, promises as fs } from "node:fs";
 import { readDatabase } from "@/lib/db";
+import { isHosted } from "@/lib/hosted";
 import { UPLOAD_ROOT } from "@/lib/uploads";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/** Lightweight container health check: database readable, media folder writable. */
+/** Lightweight health check: database readable, media storage writable. */
 export async function GET() {
   try {
     const database = await readDatabase();
-    await fs.mkdir(UPLOAD_ROOT, { recursive: true });
-    await fs.access(UPLOAD_ROOT, constants.W_OK);
+    if (!isHosted()) {
+      await fs.mkdir(UPLOAD_ROOT, { recursive: true });
+      await fs.access(UPLOAD_ROOT, constants.W_OK);
+    }
     return NextResponse.json(
-      { ok: true, invitations: database.invitations.length },
+      {
+        ok: true,
+        mode: isHosted() ? "supabase" : "local",
+        invitations: database.invitations.length,
+      },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error) {

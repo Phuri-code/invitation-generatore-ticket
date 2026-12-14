@@ -1,5 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { hostedPublicUploadUrl, isHosted } from "@/lib/hosted";
 import { UPLOAD_ROOT } from "@/lib/uploads";
 
 export const runtime = "nodejs";
@@ -16,20 +17,22 @@ const MIME_TYPES: Record<string, string> = {
   ".ogg": "audio/ogg",
 };
 
+const IMMUTABLE_CACHE = "public, max-age=31536000, immutable";
+
+function validSegments(segments: string[]): boolean {
+  if (!segments.length) return false;
+  return !segments.some(
+    (segment) =>
+      !segment ||
+      segment === "." ||
+      segment === ".." ||
+      segment.includes("/") ||
+      segment.includes("\\"),
+  );
+}
+
 function resolveFile(segments: string[]): string | null {
-  if (!segments.length) return null;
-  if (
-    segments.some(
-      (segment) =>
-        !segment ||
-        segment === "." ||
-        segment === ".." ||
-        segment.includes("/") ||
-        segment.includes("\\"),
-    )
-  ) {
-    return null;
-  }
+  if (!validSegments(segments)) return null;
 
   const target = path.resolve(UPLOAD_ROOT, ...segments);
   if (target !== UPLOAD_ROOT && !target.startsWith(`${UPLOAD_ROOT}${path.sep}`)) {
@@ -43,23 +46,39 @@ function headersFor(file: string, size: number): Headers {
     "Content-Type": MIME_TYPES[path.extname(file).toLowerCase()] ?? "application/octet-stream",
     "Content-Length": String(size),
     "Accept-Ranges": "bytes",
-    "Cache-Control": "public, max-age=31536000, immutable",
+    "Cache-Control": IMMUTABLE_CACHE,
     "X-Content-Type-Options": "nosniff",
     "Content-Disposition": "inline",
   });
   return headers;
 }
 
+/** Hosted mode: redirect to the public Supabase Storage object. */
+function hostedRedirect(segments: string[]): Response {
+  const target = hostedPublicUploadUrl(segments.join("/"));
+  return new Response(null, {
+    status: 307,
+    headers: {
+      Location: target,
+      "Cache-Control": IMMUTABLE_CACHE,
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
 /**
  * Streams runtime-uploaded photographs, music and payment QR images.
- * Next's production server only serves `public/` files that existed at build
- * time, so files written after upload are served from `storage/uploads` here.
+ * Local mode serves files written to `storage/uploads`; hosted mode redirects
+ * to the public Supabase Storage bucket (`wedding-media`).
  */
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ path: string[] }> },
 ) {
   const { path: segments } = await params;
+  if (!validSegments(segments)) return new Response("Not found", { status: 404 });
+  if (isHosted()) return hostedRedirect(segments);
+
   const file = resolveFile(segments);
   if (!file) return new Response("Not found", { status: 404 });
 
@@ -104,6 +123,9 @@ export async function HEAD(
   { params }: { params: Promise<{ path: string[] }> },
 ) {
   const { path: segments } = await params;
+  if (!validSegments(segments)) return new Response(null, { status: 404 });
+  if (isHosted()) return hostedRedirect(segments);
+
   const file = resolveFile(segments);
   if (!file) return new Response(null, { status: 404 });
   try {
