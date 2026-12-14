@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { findUserByEmail } from "@/lib/db";
 import { verifyPassword } from "@/lib/password";
 import { loginSchema } from "@/lib/validations";
-import { jsonError, readJson, validationError, isSameOrigin } from "@/lib/api";
+import { jsonError, readJson, validationError, isSameOrigin, databaseUnavailableMessage } from "@/lib/api";
 import { rateLimit, requestIp } from "@/lib/rate-limit";
 import { sessionCookie } from "@/lib/auth";
 
@@ -16,7 +16,13 @@ export async function POST(request: Request) {
   const parsed = loginSchema.safeParse(body);
   if (!parsed.success) return validationError(parsed.error);
 
-  const user = await findUserByEmail(parsed.data.email);
+  let user;
+  try {
+    user = await findUserByEmail(parsed.data.email);
+  } catch (error) {
+    console.error("Login database error", error);
+    return jsonError(databaseUnavailableMessage(), 503);
+  }
   if (!user || !(await verifyPassword(parsed.data.password, user.passwordHash))) {
     return jsonError("Email or password is incorrect.", 401);
   }

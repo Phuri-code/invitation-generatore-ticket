@@ -1,4 +1,5 @@
 import type { Database } from "@/types/invitation";
+import { createSeedDatabase } from "@/lib/seed";
 
 /**
  * Hosted mode adapter (Supabase).
@@ -34,10 +35,6 @@ export function isHosted(): boolean {
 function authHeaders(extra: Record<string, string> = {}): Record<string, string> {
   const key = serviceKey();
   return { apikey: key, Authorization: `Bearer ${key}`, ...extra };
-}
-
-function emptyDatabase(): Database {
-  return { users: [], invitations: [], guests: [], rsvps: [] };
 }
 
 function normaliseDatabase(raw: unknown): Database {
@@ -91,7 +88,7 @@ export async function hostedReadState(): Promise<StateRow> {
       "Content-Type": "application/json",
       Prefer: "resolution=ignore-duplicates,return=minimal",
     }),
-    body: JSON.stringify({ id: STATE_ID, data: emptyDatabase(), version: 1 }),
+    body: JSON.stringify({ id: STATE_ID, data: await createSeedDatabase({ includeAdmin: false }), version: 1 }),
     cache: "no-store",
   });
   if (!insert.ok && insert.status !== 409) {

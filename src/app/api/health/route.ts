@@ -25,8 +25,19 @@ export async function GET() {
     );
   } catch (error) {
     console.error("Health check failed", error);
+    const hosted = isHosted();
+    const hint = hosted
+      ? "Supabase is configured but not ready. Run supabase/hosted.sql in the Supabase SQL editor and verify SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY."
+      : process.env.VERCEL
+        ? "This Vercel deployment has no persistent disk. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY environment variables, then redeploy."
+        : "The local data or upload directory is not writable.";
     return NextResponse.json(
-      { ok: false },
+      {
+        ok: false,
+        mode: hosted ? "supabase" : "local",
+        hostedConfigured: hosted,
+        hint,
+      },
       { status: 503, headers: { "Cache-Control": "no-store" } },
     );
   }
