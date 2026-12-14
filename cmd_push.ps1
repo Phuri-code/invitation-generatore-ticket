@@ -11,6 +11,6 @@ git pull
 git commit -m "$(Get-Date -Format 'yyyy-MM-dd-HH:mm:ss')"
 
 # Push the local commits to the remote branch
-git push
+# git push
 # git rebase
 git push --set-upstream origin $(git rev-parse --abbrev-ref HEAD)
