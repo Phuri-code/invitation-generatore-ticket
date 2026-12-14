@@ -1,0 +1,948 @@
+# PROJECT: Khmer Wedding Invitation Website Builder
+
+Act as a Senior Full-Stack Developer, UI/UX Designer, Creative Director, and Software Architect.
+
+Your task is to design and develop a complete, production-ready digital wedding invitation platform inspired by the functionality and user experience of:
+
+https://uat.e-theap.com/en
+
+I want to create a beautiful, modern, interactive wedding invitation platform specifically designed for Cambodian weddings.
+
+IMPORTANT:
+Do not simply create a static landing page or a basic wedding invitation template. Build a complete, dynamic website where users can create, customize, preview, save, and publish their own wedding invitations without needing programming knowledge.
+
+Use the reference website for functional and structural inspiration, but create an original design, layout, animations, components, and branding. Do not copy its source code, copyrighted assets, or exact designs.
+
+---
+
+# 1. PROJECT VISION
+
+Create a premium Cambodian digital wedding invitation platform that combines:
+
+- Traditional Khmer wedding aesthetics.
+- Modern luxury website design.
+- Beautiful animations and transitions.
+- Interactive photo galleries.
+- Custom background music.
+- Dynamic wedding information.
+- Khmer typography and decorative elements.
+- Easy invitation customization.
+- Mobile-first responsive design.
+
+The final website should feel elegant, romantic, luxurious, and culturally Cambodian.
+
+Imagine a combination of a luxury wedding invitation designer, a digital wedding card, and a website builder.
+
+The platform should have two main experiences:
+
+1. The Website Builder: Where the wedding owner creates and customizes their invitation.
+2. The Public Wedding Invitation: The beautiful website guests receive through a shareable link.
+
+Both must work together.
+
+# 2. TECHNOLOGY STACK
+
+Choose modern, stable, maintainable technologies.
+
+Preferred stack:
+
+Frontend:
+- Next.js (App Router)
+- React
+- TypeScript
+- Tailwind CSS
+- Framer Motion for animations
+- Lucide React for icons
+
+Backend:
+- Next.js Server Actions / API routes
+- Supabase for database and authentication
+- Supabase Storage for uploaded photos, videos, and music
+
+Additional libraries:
+- React Hook Form
+- Zod for validation
+- React Dropzone for file uploads
+- React Photo Album or a similar gallery library
+- Yet Another React Lightbox
+- QRCode generation library
+- Day.js for date formatting
+- Howler.js or HTML5 Audio for music playback
+- React Colorful for color selection
+- dnd-kit for drag-and-drop section ordering
+
+Deployment:
+- Vercel for hosting.
+- Supabase for database and storage.
+
+You may replace technologies if there is a technically better solution, but maintain the same functionality.
+
+# 3. WEBSITE STRUCTURE
+
+Build the following pages:
+
+A. Public Homepage
+B. Browse Invitation Templates
+C. Template Details / Preview
+D. User Registration and Login
+E. User Dashboard
+F. Wedding Invitation Editor
+G. Live Preview
+H. Published Wedding Invitation
+I. Guest Management
+J. Settings and Account Management
+K. Admin Dashboard
+
+Use a clean and consistent navigation system.
+
+# 4. HOMEPAGE DESIGN
+
+Create a premium homepage with the following sections:
+
+Hero Section:
+- Large, beautiful wedding background image.
+- Elegant Khmer-inspired decorations.
+- Headline: "Create Your Beautiful Wedding Invitation".
+- Supporting text explaining the platform.
+- Main button: "Create Your Invitation".
+- Secondary button: "Explore Templates".
+- Smooth entrance animations.
+
+Template Showcase:
+- Display multiple wedding invitation designs.
+- Use beautiful preview images.
+- Show template names and categories.
+- Hover animations.
+- Preview and customize buttons.
+
+Features Section:
+- Upload your own wedding photos.
+- Add personal background music.
+- Customize wedding information.
+- Khmer and English language support.
+- Beautiful animations.
+- Shareable invitation links.
+- Guest RSVP management.
+- QR code invitations.
+
+How It Works:
+1. Choose a wedding template.
+2. Upload your photos and music.
+3. Customize your wedding information.
+4. Preview your invitation.
+5. Publish and share it.
+
+Footer:
+- About.
+- Contact.
+- FAQ.
+- Social media.
+- Terms and privacy policy.
+
+# 5. KHMER WEDDING DESIGN SYSTEM
+
+This is one of the most important parts.
+
+Create an original collection of beautiful Cambodian wedding invitation themes.
+
+The designs should be inspired by traditional Khmer culture, architecture, wedding decorations, and Cambodian art.
+
+Include these visual elements:
+
+Traditional Khmer decorations:
+- Khmer Apsara-inspired decorative patterns.
+- Traditional Khmer floral ornaments.
+- Golden ornamental borders.
+- Lotus flower decorations.
+- Traditional Khmer temple-inspired details.
+- Khmer traditional wedding motifs.
+- Elegant gold line decorations.
+- Traditional Cambodian textile-inspired patterns.
+
+Color palettes:
+
+Theme 1: Royal Gold
+- Gold.
+- Ivory.
+- Cream.
+- White.
+
+Theme 2: Khmer Red
+- Deep red.
+- Gold.
+- Champagne.
+
+Theme 3: Romantic Pink
+- Dusty pink.
+- Rose gold.
+- Ivory.
+
+Theme 4: Royal Purple
+- Deep purple.
+- Lavender.
+- Gold.
+
+Theme 5: Emerald Luxury
+- Emerald green.
+- Champagne gold.
+- Cream.
+
+Theme 6: Modern Minimalist
+- White.
+- Beige.
+- Soft brown.
+- Light gold.
+
+Use Khmer Unicode fonts such as:
+- Noto Sans Khmer.
+- Noto Serif Khmer.
+- Battambang.
+- Koulen.
+
+Use appropriate font licensing and load fonts efficiently.
+
+The interface must support Khmer characters correctly, including proper line height, word wrapping, and text alignment.
+
+Do not use random decorative elements that look culturally inaccurate. Keep the design elegant and respectful.
+
+# 6. WEDDING INVITATION TEMPLATES
+
+Create at least 6 fully functional original templates.
+
+Each template should have its own layout, color palette, typography, decorative elements, and animation style.
+
+Template A: Traditional Khmer Royal Wedding
+- Gold ornaments.
+- Deep red background.
+- Traditional Khmer patterns.
+- Elegant invitation cover.
+
+Template B: Luxury Floral Wedding
+- Floral decorations.
+- Champagne background.
+- Romantic animations.
+- Elegant typography.
+
+Template C: Modern Minimalist Wedding
+- Clean white background.
+- Beautiful couple photographs.
+- Minimal decorations.
+- Smooth scrolling.
+
+Template D: Khmer Pink Romance
+- Pink and rose gold.
+- Lotus decorations.
+- Floating flower animations.
+
+Template E: Royal Purple Wedding
+- Purple and gold.
+- Elegant ornamental borders.
+- Premium visual appearance.
+
+Template F: Cinematic Wedding
+- Full-screen couple photograph.
+- Cinematic opening.
+- Smooth transitions.
+- Background music.
+
+IMPORTANT:
+Every template must be functional, not just a screenshot or static mockup.
+
+# 7. WEDDING INVITATION EDITOR
+
+Develop a complete visual wedding invitation editor.
+
+The editor should be easy to use for non-technical users.
+
+Use a three-panel layout on desktop:
+
+LEFT PANEL:
+Navigation and customization categories.
+
+CENTER PANEL:
+Live invitation preview.
+
+RIGHT PANEL:
+Properties and editing controls.
+
+On mobile, use a responsive editor with collapsible panels or a bottom navigation system.
+
+Editor categories:
+
+1. General Information
+2. Couple Information
+3. Wedding Date and Time
+4. Wedding Location
+5. Wedding Program
+6. Photos and Gallery
+7. Background Music
+8. Colors and Themes
+9. Typography
+10. Animations
+11. Language
+12. Guest RSVP
+13. QR Code
+14. Publish Settings
+
+All changes must immediately update the live preview.
+
+Include:
+- Undo and redo.
+- Save draft.
+- Auto-save.
+- Reset section.
+- Preview full screen.
+- Desktop/mobile preview modes.
+- Publish button.
+
+Do not require users to write code to customize their invitation.
+
+# 8. PHOTO UPLOAD AND GALLERY SYSTEM
+
+Allow users to upload their own wedding photographs.
+
+Support:
+- JPG.
+- JPEG.
+- PNG.
+- WEBP.
+
+Features:
+
+- Drag-and-drop uploads.
+- Browse files from device.
+- Multiple photo uploads.
+- Image preview.
+- Image deletion.
+- Image replacement.
+- Image reordering.
+- Set cover photo.
+- Crop and reposition images.
+- Adjust image display.
+- Choose gallery layouts.
+
+Gallery layouts:
+- Masonry.
+- Grid.
+- Slideshow.
+- Full-screen carousel.
+- Horizontal scrolling gallery.
+- Cinematic photo presentation.
+
+Allow users to select a photo and assign it to different invitation sections.
+
+Provide elegant image transitions.
+
+Use optimized images and lazy loading.
+
+Upload actual files to Supabase Storage. Do not simulate uploads using hardcoded images.
+
+# 9. BACKGROUND MUSIC SYSTEM
+
+This is a critical feature.
+
+Allow users to upload their own background music.
+
+Supported formats:
+- MP3.
+- WAV.
+- M4A.
+- OGG.
+
+Music editor features:
+
+- Upload music from a computer or phone.
+- Preview the uploaded music.
+- Play and pause.
+- Volume control.
+- Mute/unmute.
+- Replace music.
+- Remove music.
+- Select whether music loops.
+- Optional start time and end time.
+- Choose music behavior.
+
+Create a beautiful floating music player.
+
+Player design:
+- Circular music icon.
+- Animated rotating vinyl disc or music visualizer.
+- Play/pause button.
+- Small floating control.
+- Elegant animation when playing.
+- Smooth transitions.
+
+IMPORTANT:
+Modern browsers restrict automatic audio playback.
+
+Therefore:
+- Display an attractive "Open Invitation" or "Enter Invitation" screen.
+- Let visitors click to enter.
+- Start music after the visitor's interaction.
+- Provide a visible music toggle throughout the invitation.
+- Never force audio playback without user interaction.
+
+Music must actually play the uploaded file, not a placeholder.
+
+# 10. ANIMATION SYSTEM
+
+Create beautiful, smooth animations using Framer Motion and CSS.
+
+Opening animations:
+- Envelope opening.
+- Invitation card unfolding.
+- Golden particles.
+- Floating flower petals.
+- Soft fade-in.
+- Cinematic image reveal.
+
+Scrolling animations:
+- Fade in.
+- Slide up.
+- Parallax effects.
+- Image reveal.
+- Text reveal.
+- Smooth section transitions.
+
+Decorative animations:
+- Floating lotus petals.
+- Slow-moving gold particles.
+- Subtle glowing effects.
+- Rotating ornamental patterns.
+- Gentle floating flowers.
+
+Music animations:
+- Rotating vinyl disc.
+- Audio waveform.
+- Animated music icon.
+
+Provide an animation editor where users can:
+- Select animation style.
+- Enable or disable animations.
+- Choose animation speed.
+- Choose transition effects.
+
+Do not overuse animations. Maintain smooth performance, especially on mobile.
+
+Respect the user's reduced-motion accessibility settings.
+
+# 11. PUBLIC WEDDING INVITATION PAGE
+
+Every published wedding must have its own unique URL.
+
+Example:
+
+yourwebsite.com/invitation/sok-dara-and-sreyneang
+
+When guests open the URL, display a complete wedding invitation.
+
+Suggested invitation structure:
+
+SECTION 1: OPENING COVER
+
+- Beautiful envelope or invitation card.
+- Khmer ornamental decorations.
+- Couple names.
+- Wedding date.
+- "Open Invitation" button.
+- Optional music activation.
+
+SECTION 2: COUPLE INTRODUCTION
+
+- Couple's photographs.
+- Groom's name.
+- Bride's name.
+- Beautiful romantic message.
+
+SECTION 3: WEDDING MESSAGE
+
+Display an elegant Khmer and/or English invitation message.
+
+Allow customization of all text.
+
+SECTION 4: WEDDING COUNTDOWN
+
+Show a live countdown:
+
+- Days.
+- Hours.
+- Minutes.
+- Seconds.
+
+Automatically calculate the countdown using the wedding date and timezone.
+
+SECTION 5: PHOTO GALLERY
+
+Display uploaded photographs.
+
+Allow guests to:
+- Swipe through photos.
+- Open full-screen images.
+- Navigate using arrows.
+- Close the gallery.
+
+SECTION 6: WEDDING SCHEDULE
+
+Display wedding events with:
+- Event name.
+- Time.
+- Date.
+- Description.
+- Optional decorative icons.
+
+Support multiple wedding ceremonies or events.
+
+SECTION 7: WEDDING LOCATION
+
+Display:
+- Venue name.
+- Full address.
+- Google Maps link.
+- Embedded map.
+- Get Directions button.
+
+SECTION 8: RSVP
+
+Guests can respond to the invitation.
+
+Fields:
+- Guest name.
+- Phone number (optional).
+- Attendance status.
+- Number of attendees.
+- Additional message.
+
+Save responses to the database.
+
+SECTION 9: QR CODE
+
+Allow the wedding owner to display a customizable QR code.
+
+Support:
+- Invitation URL QR code.
+- Optional Cambodian payment QR image uploaded by the owner.
+
+SECTION 10: THANK YOU MESSAGE
+
+Display a beautiful closing message with Khmer decorations and a final photograph.
+
+All sections must be editable and optionally hideable.
+
+# 12. MULTILINGUAL SYSTEM
+
+Support:
+
+- Khmer (ភាសាខ្មែរ).
+- English.
+- Chinese (中文).
+
+Users should be able to choose the language of their invitation.
+
+Important:
+- Khmer must be properly rendered.
+- Every template must support multilingual text.
+- Allow different language versions of invitation content.
+- Add a language selector.
+- Do not translate names or personal information automatically.
+
+# 13. USER DASHBOARD
+
+Create a user dashboard after login.
+
+Display:
+
+- Welcome message.
+- My Wedding Invitations.
+- Create New Invitation.
+- Draft Invitations.
+- Published Invitations.
+- Total Visitors.
+- RSVP Statistics.
+
+Invitation management:
+- Create.
+- Edit.
+- Duplicate.
+- Preview.
+- Publish.
+- Unpublish.
+- Delete.
+- Copy invitation URL.
+
+Each user must only access their own invitations unless authorized as an administrator.
+
+# 14. GUEST MANAGEMENT
+
+Create a guest management dashboard.
+
+Features:
+- Add guests manually.
+- Import guests using CSV.
+- Export guest information.
+- Search guests.
+- Filter by RSVP status.
+- Edit guest information.
+- Delete guests.
+- Track attendance.
+
+RSVP statistics:
+- Total invitations.
+- Attending.
+- Not attending.
+- Pending responses.
+- Total expected attendees.
+
+# 15. DATABASE DESIGN
+
+Use Supabase PostgreSQL.
+
+Create proper database tables, relationships, indexes, and Row Level Security policies.
+
+Suggested tables:
+
+users
+- id
+- email
+- full_name
+- created_at
+
+invitations
+- id
+- user_id
+- title
+- slug
+- template_id
+- status
+- wedding_date
+- timezone
+- groom_name
+- bride_name
+- groom_photo
+- bride_photo
+- music_url
+- primary_color
+- secondary_color
+- language
+- created_at
+- updated_at
+- published_at
+
+invitation_sections
+- id
+- invitation_id
+- section_type
+- content
+- settings
+- display_order
+- is_visible
+
+invitation_photos
+- id
+- invitation_id
+- image_url
+- caption
+- display_order
+
+wedding_events
+- id
+- invitation_id
+- event_name
+- event_date
+- event_time
+- location
+- description
+
+guests
+- id
+- invitation_id
+- name
+- phone
+- email
+- invitation_status
+- created_at
+
+rsvp_responses
+- id
+- invitation_id
+- guest_id
+- guest_name
+- attendance_status
+- attendee_count
+- message
+- created_at
+
+Create appropriate foreign keys, storage permissions, indexes, and security policies.
+
+Do not expose private database credentials in frontend code.
+
+# 16. ADMIN DASHBOARD
+
+Create an administrator dashboard with:
+
+- Total users.
+- Total invitations.
+- Published invitations.
+- Draft invitations.
+- Storage usage.
+- User management.
+- Template management.
+- Invitation management.
+- Platform settings.
+
+Only authorized administrators can access administrative features.
+
+# 17. DESIGN AND USER EXPERIENCE
+
+The overall visual direction should be:
+
+Premium.
+Elegant.
+Romantic.
+Modern.
+Culturally Cambodian.
+Professional.
+
+Use:
+- Generous spacing.
+- Beautiful typography.
+- Smooth transitions.
+- Soft shadows.
+- Rounded corners where appropriate.
+- Premium color combinations.
+- High-quality photographs.
+- Elegant Khmer ornamental details.
+
+Avoid:
+- Generic dashboard designs.
+- Excessive gradients.
+- Too many bright colors.
+- Cluttered layouts.
+- Unnecessary animations.
+- Tiny text.
+- Inconsistent spacing.
+
+The interface should feel like a premium commercial product, not a basic student project.
+
+# 18. RESPONSIVE DESIGN
+
+The website must work perfectly on:
+
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Android phones.
+- iPhones.
+
+Prioritize mobile-first design because most wedding guests will open invitations through messaging applications on their phones.
+
+Requirements:
+- No horizontal overflow.
+- Proper Khmer text rendering.
+- Touch-friendly controls.
+- Responsive image galleries.
+- Responsive music player.
+- Fast loading.
+- Proper mobile navigation.
+
+# 19. SEO AND SOCIAL SHARING
+
+Every published invitation should support:
+
+- Unique URL.
+- Custom page title.
+- Meta description.
+- Open Graph image.
+- Social sharing preview.
+- WhatsApp sharing.
+- Telegram sharing.
+- Facebook sharing.
+- QR code generation.
+
+When someone shares the invitation URL, the correct couple's name, wedding date, and cover photograph should appear in the preview.
+
+# 20. SECURITY AND PERFORMANCE
+
+Implement:
+
+- Secure authentication.
+- Supabase Row Level Security.
+- File type validation.
+- File size limits.
+- Upload error handling.
+- Input validation.
+- Protected dashboard routes.
+- Safe public invitation access.
+- Database error handling.
+- Rate limiting for public RSVP endpoints.
+- Optimized image delivery.
+- Lazy loading.
+- Audio loading optimization.
+
+Never trust client-side validation alone.
+
+Do not expose API keys or service-role credentials.
+
+# 21. DEVELOPMENT REQUIREMENTS
+
+Build the actual complete application.
+
+Do not stop after creating:
+- A homepage mockup.
+- A static template.
+- A dashboard screenshot.
+- A visual prototype.
+- Non-functional buttons.
+
+Every important button, editor control, upload feature, and navigation item must work.
+
+Create reusable components and maintain a clean project architecture.
+
+Suggested folder structure:
+
+src/
+  app/
+    page.tsx
+    templates/
+    dashboard/
+    editor/
+    invitation/
+    login/
+    register/
+    api/
+
+  components/
+    homepage/
+    templates/
+    editor/
+    invitation/
+    gallery/
+    music-player/
+    animations/
+    dashboard/
+    shared/
+
+  lib/
+    supabase/
+    validations/
+    utilities/
+
+  hooks/
+  types/
+  styles/
+
+supabase/
+  migrations/
+  seed.sql
+
+public/
+  fonts/
+  images/
+  decorations/
+  templates/
+
+Create:
+- Complete source code.
+- Database migrations.
+- Supabase setup instructions.
+- Environment variable example.
+- Installation instructions.
+- Deployment instructions.
+- Sample invitation data.
+- README documentation.
+
+# 22. SAMPLE DEMONSTRATION
+
+Create one complete sample Khmer wedding invitation to demonstrate the platform.
+
+Use fictional information:
+
+Groom: Sok Dara (សុខ ដារ៉ា)
+
+Bride: Srey Neang (ស្រី នាង)
+
+Wedding date: 20 December 2027.
+
+Design:
+- Traditional Khmer Royal Gold.
+- Elegant gold decorations.
+- Cream background.
+- Beautiful Khmer typography.
+- Couple photo gallery.
+- Romantic background music placeholder that can be replaced by an uploaded file.
+- Wedding countdown.
+- Wedding schedule.
+- Location section.
+- RSVP form.
+
+Make the demonstration invitation fully interactive.
+
+Use properly licensed demonstration images and original or appropriately licensed decorative assets.
+
+# 23. FINAL EXECUTION INSTRUCTIONS
+
+Work in phases, but continue until the complete application is implemented.
+
+PHASE 1:
+- Analyze requirements.
+- Design application architecture.
+- Set up project.
+- Install dependencies.
+- Create database schema.
+
+PHASE 2:
+- Develop homepage.
+- Create template gallery.
+- Build Khmer wedding design system.
+- Implement all six templates.
+
+PHASE 3:
+- Develop authentication.
+- Create user dashboard.
+- Build wedding invitation editor.
+- Implement live preview and auto-save.
+
+PHASE 4:
+- Implement photo upload.
+- Implement music upload and playback.
+- Implement animations.
+- Implement language selection.
+
+PHASE 5:
+- Build public invitation pages.
+- Implement countdown.
+- Implement wedding schedules.
+- Implement maps and RSVP.
+- Implement QR codes and social sharing.
+
+PHASE 6:
+- Develop guest management.
+- Develop admin dashboard.
+- Implement security.
+- Optimize mobile responsiveness.
+
+PHASE 7:
+- Test all features.
+- Fix bugs.
+- Test uploading real images and music files.
+- Test publishing and opening invitation URLs.
+- Test on mobile and desktop.
+- Verify database persistence.
+
+FINAL QUALITY REQUIREMENTS:
+
+1. Deliver a real working website, not just a design.
+2. All major features must work end-to-end.
+3. All uploaded media must be stored persistently.
+4. Invitations must remain available after refreshing the browser.
+5. Users must be able to edit existing invitations.
+6. Published invitation links must work independently.
+7. The website must have beautiful Khmer wedding aesthetics.
+8. The design must be original and professional.
+9. The website must be mobile-first.
+10. Do not leave major functionality as TODO comments or fake buttons.
+
+If an external service requires credentials, implement its integration and provide clear setup instructions. Do not pretend it is connected when it is not.
+
+Start by examining the project environment and creating the application architecture. Then implement the complete platform step by step.
+
+Do not ask me to approve every small implementation decision. Use professional judgment and sensible defaults. Prioritize a beautiful, fully functional final product.
