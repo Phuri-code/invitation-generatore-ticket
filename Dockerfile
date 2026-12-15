@@ -12,6 +12,7 @@ WORKDIR /app
 ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_OUTPUT=standalone
 ENV DATA_DIR=/tmp/khmer-build-data
 ENV UPLOAD_DIR=/tmp/khmer-build-uploads
 COPY --from=deps /app/node_modules ./node_modules
